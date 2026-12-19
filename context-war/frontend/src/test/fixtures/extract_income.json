@@ -1,0 +1,30 @@
+{
+ "documents": [
+  {
+   "doc_id": "D01",
+   "name": "income.txt",
+   "size_bytes": 88,
+   "pages": 1,
+   "extraction_note": "",
+   "doc_type": "income_certificate",
+   "reliability": 0.9,
+   "readable": true,
+   "student_name": "Aarav Sharma",
+   "facts": [
+    {
+     "field": "annual_income",
+     "value": 650000.0,
+     "doc_id": "D01",
+     "page": 1,
+     "reliability": 0.9,
+     "snippet": "Annual Family Income: Rs. 6,50,000"
+    }
+   ],
+   "injection_lines": [],
+   "exclusion": null,
+   "notes": []
+  }
+ ],
+ "parsed_requirements": null,
+ "processing_errors": []
+}

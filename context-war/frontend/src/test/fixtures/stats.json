@@ -1,0 +1,21 @@
+{
+ "total_sessions": 7,
+ "documents_processed": 34,
+ "by_status": {
+  "CONFLICTING EVIDENCE": 1,
+  "ELIGIBLE": 2,
+  "INSUFFICIENT EVIDENCE": 2,
+  "NOT ELIGIBLE": 2
+ },
+ "by_evidence_strength": {
+  "high": 3,
+  "medium": 1,
+  "n/a": 3
+ },
+ "eligible_rate": 0.2857142857142857,
+ "avg_processing_ms": 44,
+ "avg_records_selected": 4.14,
+ "requirements_verified": 31,
+ "requirements_total": 36,
+ "last_session_at": "2026-12-19T02:35:41+00:00"
+}

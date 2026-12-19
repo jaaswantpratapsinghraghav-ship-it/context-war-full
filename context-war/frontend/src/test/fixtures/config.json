@@ -1,0 +1,23 @@
+{
+ "max_files": 12,
+ "max_file_bytes": 5242880,
+ "max_total_bytes": 26214400,
+ "max_policy_chars": 10000,
+ "allowed_extensions": [
+  ".jpeg",
+  ".jpg",
+  ".md",
+  ".pdf",
+  ".png",
+  ".txt"
+ ],
+ "max_selected_records": 5,
+ "max_pdf_pages": 20,
+ "ocr_available": true,
+ "report_formats": [
+  "json",
+  "md",
+  "html",
+  "pdf"
+ ]
+}

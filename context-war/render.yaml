@@ -1,0 +1,15 @@
+# Render blueprint: backend as a free Docker web service. Deploy the frontend separately (Vercel or Netlify).
+services:
+  - type: web
+    name: context-war-api
+    runtime: docker
+    plan: free
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: ./backend
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: CORS_ORIGINS
+        sync: false            # set to your frontend URL, e.g. https://context-war.vercel.app
+      - key: CONTEXT_WAR_DB
+        value: /app/data/context_war.db

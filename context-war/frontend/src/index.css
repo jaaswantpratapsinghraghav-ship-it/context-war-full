@@ -1,0 +1,47 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Instrument Sans Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Newsreader Variable", ui-serif, Georgia, serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, SFMono-Regular, monospace;
+
+  --color-ink: #1e1f25;
+  --color-ink-2: #5a5c67;
+  --color-ink-3: #8b8d98;
+  --color-paper: #f6f6f8;
+  --color-line: #e4e4e9;
+  --color-charcoal: #17181d;
+  --color-charcoal-2: #23242b;
+  --color-violet: #6a5af0;
+  --color-violet-soft: #efedfe;
+  --color-blue: #3f7cf4;
+  --color-ok: #0f7b4f;
+  --color-ok-soft: #e5f4ec;
+  --color-bad: #b42318;
+  --color-bad-soft: #fdeceb;
+  --color-warn: #96590a;
+  --color-warn-soft: #fcf0da;
+  --color-conf: #6941c6;
+  --color-conf-soft: #f0ebfc;
+}
+
+html { background: #fff; color: var(--color-ink); font-feature-settings: "ss01", "cv11"; -webkit-font-smoothing: antialiased; }
+body { margin: 0; font-family: var(--font-sans); min-height: 100vh; }
+:focus-visible { outline: 2px solid var(--color-violet); outline-offset: 2px; border-radius: 6px; }
+::selection { background: #d9d4ff; }
+
+.tabular { font-variant-numeric: tabular-nums; }
+
+/* Motion only where it answers an action or signals work in progress */
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes shimmer { to { background-position: -200% 0; } }
+@keyframes fill-slot { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes reveal { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+.spin { animation: spin .8s linear infinite; }
+.skeleton { background: linear-gradient(90deg, #efeff2 25%, #f8f8fa 50%, #efeff2 75%); background-size: 200% 100%; animation: shimmer 1.4s linear infinite; border-radius: 6px; }
+.slot-fill { transform-origin: left; animation: fill-slot .5s cubic-bezier(.2,.7,.2,1) both; }
+.reveal { animation: reveal .18s ease-out both; }
+@media (prefers-reduced-motion: reduce) {
+  .spin, .skeleton, .slot-fill, .reveal { animation: none; }
+  * { transition-duration: 0s !important; }
+}

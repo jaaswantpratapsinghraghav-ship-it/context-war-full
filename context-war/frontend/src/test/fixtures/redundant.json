@@ -1,0 +1,453 @@
+{
+ "status": "ELIGIBLE",
+ "summary": "ELIGIBLE: 5/5 requirements verified using 4 record(s).",
+ "selected": [
+  {
+   "doc_id": "D01",
+   "name": "transcript.txt",
+   "doc_type": "academic_transcript",
+   "reliability": 0.95,
+   "covers": [
+    "R1"
+   ],
+   "why": "Proves R1 (marks_percent=82.5)"
+  },
+  {
+   "doc_id": "D02",
+   "name": "income.txt",
+   "doc_type": "income_certificate",
+   "reliability": 0.9,
+   "covers": [
+    "R2"
+   ],
+   "why": "Proves R2 (annual_income=650000.0)"
+  },
+  {
+   "doc_id": "D03",
+   "name": "enrollment.txt",
+   "doc_type": "enrollment_certificate",
+   "reliability": 0.9,
+   "covers": [
+    "R3",
+    "R5"
+   ],
+   "why": "Proves R3 (course=B.Tech Computer Science), R5 (attendance_percent=88.0)"
+  },
+  {
+   "doc_id": "D04",
+   "name": "id.txt",
+   "doc_type": "identity_document",
+   "reliability": 0.9,
+   "covers": [
+    "R4"
+   ],
+   "why": "Proves R4 (dob=age 21 (born 2005-03-10))"
+  }
+ ],
+ "requirements": [
+  {
+   "id": "R1",
+   "text": "Minimum 75% aggregate marks",
+   "verdict": "verified",
+   "reason": "D01:82.5; D05:83.0 satisfies rule (marks_percent >= 75.0).",
+   "evidence": [
+    {
+     "doc_id": "D01",
+     "doc_name": "transcript.txt",
+     "page": 1,
+     "field": "marks_percent",
+     "value": "82.5",
+     "snippet": "Aggregate Percentage: 82.5%",
+     "satisfies": true
+    }
+   ]
+  },
+  {
+   "id": "R2",
+   "text": "Annual family income must not exceed Rs. 8,00,000",
+   "verdict": "verified",
+   "reason": "D02:650000.0; D06:640000.0 satisfies rule (annual_income <= 800000.0).",
+   "evidence": [
+    {
+     "doc_id": "D02",
+     "doc_name": "income.txt",
+     "page": 1,
+     "field": "annual_income",
+     "value": "650000.0",
+     "snippet": "Annual Family Income: Rs. 6,50,000",
+     "satisfies": true
+    }
+   ]
+  },
+  {
+   "id": "R3",
+   "text": "Must be enrolled in B.Tech program",
+   "verdict": "verified",
+   "reason": "D03:B.Tech Computer Science; D07:B.Tech Computer Science satisfies rule (course in b.tech).",
+   "evidence": [
+    {
+     "doc_id": "D03",
+     "doc_name": "enrollment.txt",
+     "page": 1,
+     "field": "course",
+     "value": "B.Tech Computer Science",
+     "snippet": "Course: B.Tech Computer Science",
+     "satisfies": true
+    }
+   ]
+  },
+  {
+   "id": "R4",
+   "text": "Age must be below 25 years",
+   "verdict": "verified",
+   "reason": "D04:age 21 (born 2005-03-10) satisfies rule (age < 25).",
+   "evidence": [
+    {
+     "doc_id": "D04",
+     "doc_name": "id.txt",
+     "page": 1,
+     "field": "dob",
+     "value": "age 21 (born 2005-03-10)",
+     "snippet": "Date of Birth: 2005-03-10",
+     "satisfies": true
+    }
+   ]
+  },
+  {
+   "id": "R5",
+   "text": "Minimum 75% attendance",
+   "verdict": "verified",
+   "reason": "D03:88.0; D07:89.0 satisfies rule (attendance_percent >= 75.0).",
+   "evidence": [
+    {
+     "doc_id": "D03",
+     "doc_name": "enrollment.txt",
+     "page": 1,
+     "field": "attendance_percent",
+     "value": "88.0",
+     "snippet": "Attendance: 88%",
+     "satisfies": true
+    }
+   ]
+  }
+ ],
+ "missing": [],
+ "contradictions": [],
+ "considered": [
+  {
+   "doc_id": "D01",
+   "name": "transcript.txt",
+   "doc_type": "academic_transcript",
+   "role": "selected",
+   "reason": "Required to cover R1"
+  },
+  {
+   "doc_id": "D02",
+   "name": "income.txt",
+   "doc_type": "income_certificate",
+   "role": "selected",
+   "reason": "Required to cover R2"
+  },
+  {
+   "doc_id": "D03",
+   "name": "enrollment.txt",
+   "doc_type": "enrollment_certificate",
+   "role": "selected",
+   "reason": "Required to cover R3, R5"
+  },
+  {
+   "doc_id": "D04",
+   "name": "id.txt",
+   "doc_type": "identity_document",
+   "role": "selected",
+   "reason": "Required to cover R4"
+  },
+  {
+   "doc_id": "D05",
+   "name": "extra_0.txt",
+   "doc_type": "academic_transcript",
+   "role": "redundant",
+   "reason": "Relevant, but every requirement it supports is already proven by a selected record (or by a more reliable one)"
+  },
+  {
+   "doc_id": "D06",
+   "name": "extra_1.txt",
+   "doc_type": "income_certificate",
+   "role": "redundant",
+   "reason": "Relevant, but every requirement it supports is already proven by a selected record (or by a more reliable one)"
+  },
+  {
+   "doc_id": "D07",
+   "name": "extra_2.txt",
+   "doc_type": "enrollment_certificate",
+   "role": "redundant",
+   "reason": "Relevant, but every requirement it supports is already proven by a selected record (or by a more reliable one)"
+  }
+ ],
+ "limitations": [
+  "Document authenticity is not verified; only internal content and cross-record consistency are checked.",
+  "Document issue dates/recency are not evaluated in this version."
+ ],
+ "evidence_strength": "high",
+ "budget_exceeded": false,
+ "mode": "deterministic",
+ "ai_narrative": null,
+ "session_id": "0bd4f7dbd49c44b1bda8418ec7e7c2d2",
+ "created_at": "2026-12-19T02:35:41+00:00",
+ "student_name": "Aarav Sharma",
+ "as_of": "2026-12-18",
+ "processing_ms": 1,
+ "policy": "Minimum 75% aggregate marks\nAnnual family income must not exceed Rs. 8,00,000\nMust be enrolled in B.Tech program\nAge must be below 25 years\nMinimum 75% attendance",
+ "parsed_requirements": [
+  {
+   "id": "R1",
+   "text": "Minimum 75% aggregate marks",
+   "field": "marks_percent",
+   "op": ">=",
+   "value": 75.0,
+   "ambiguous": false,
+   "reason": ""
+  },
+  {
+   "id": "R2",
+   "text": "Annual family income must not exceed Rs. 8,00,000",
+   "field": "annual_income",
+   "op": "<=",
+   "value": 800000.0,
+   "ambiguous": false,
+   "reason": ""
+  },
+  {
+   "id": "R3",
+   "text": "Must be enrolled in B.Tech program",
+   "field": "course",
+   "op": "in",
+   "value": [
+    "b.tech"
+   ],
+   "ambiguous": false,
+   "reason": ""
+  },
+  {
+   "id": "R4",
+   "text": "Age must be below 25 years",
+   "field": "age",
+   "op": "<",
+   "value": 25,
+   "ambiguous": false,
+   "reason": ""
+  },
+  {
+   "id": "R5",
+   "text": "Minimum 75% attendance",
+   "field": "attendance_percent",
+   "op": ">=",
+   "value": 75.0,
+   "ambiguous": false,
+   "reason": ""
+  }
+ ],
+ "documents": [
+  {
+   "doc_id": "D01",
+   "name": "transcript.txt",
+   "size_bytes": 90,
+   "pages": 1,
+   "extraction_note": "",
+   "doc_type": "academic_transcript",
+   "reliability": 0.95,
+   "readable": true,
+   "student_name": "Aarav Sharma",
+   "facts": [
+    {
+     "field": "marks_percent",
+     "value": 82.5,
+     "doc_id": "D01",
+     "page": 1,
+     "reliability": 0.95,
+     "snippet": "Aggregate Percentage: 82.5%"
+    }
+   ],
+   "injection_lines": [],
+   "exclusion": null,
+   "notes": []
+  },
+  {
+   "doc_id": "D02",
+   "name": "income.txt",
+   "size_bytes": 88,
+   "pages": 1,
+   "extraction_note": "",
+   "doc_type": "income_certificate",
+   "reliability": 0.9,
+   "readable": true,
+   "student_name": "Aarav Sharma",
+   "facts": [
+    {
+     "field": "annual_income",
+     "value": 650000.0,
+     "doc_id": "D02",
+     "page": 1,
+     "reliability": 0.9,
+     "snippet": "Annual Family Income: Rs. 6,50,000"
+    }
+   ],
+   "injection_lines": [],
+   "exclusion": null,
+   "notes": []
+  },
+  {
+   "doc_id": "D03",
+   "name": "enrollment.txt",
+   "size_bytes": 128,
+   "pages": 1,
+   "extraction_note": "",
+   "doc_type": "enrollment_certificate",
+   "reliability": 0.9,
+   "readable": true,
+   "student_name": "Aarav Sharma",
+   "facts": [
+    {
+     "field": "course",
+     "value": "B.Tech Computer Science",
+     "doc_id": "D03",
+     "page": 1,
+     "reliability": 0.9,
+     "snippet": "Course: B.Tech Computer Science"
+    },
+    {
+     "field": "status",
+     "value": "active",
+     "doc_id": "D03",
+     "page": 1,
+     "reliability": 0.9,
+     "snippet": "Status: Active"
+    },
+    {
+     "field": "attendance_percent",
+     "value": 88.0,
+     "doc_id": "D03",
+     "page": 1,
+     "reliability": 0.9,
+     "snippet": "Attendance: 88%"
+    }
+   ],
+   "injection_lines": [],
+   "exclusion": null,
+   "notes": []
+  },
+  {
+   "doc_id": "D04",
+   "name": "id.txt",
+   "size_bytes": 78,
+   "pages": 1,
+   "extraction_note": "",
+   "doc_type": "identity_document",
+   "reliability": 0.9,
+   "readable": true,
+   "student_name": "Aarav Sharma",
+   "facts": [
+    {
+     "field": "dob",
+     "value": "2005-03-10",
+     "doc_id": "D04",
+     "page": 1,
+     "reliability": 0.9,
+     "snippet": "Date of Birth: 2005-03-10"
+    }
+   ],
+   "injection_lines": [],
+   "exclusion": null,
+   "notes": []
+  },
+  {
+   "doc_id": "D05",
+   "name": "extra_0.txt",
+   "size_bytes": 88,
+   "pages": 1,
+   "extraction_note": "",
+   "doc_type": "academic_transcript",
+   "reliability": 0.95,
+   "readable": true,
+   "student_name": "Aarav Sharma",
+   "facts": [
+    {
+     "field": "marks_percent",
+     "value": 83.0,
+     "doc_id": "D05",
+     "page": 1,
+     "reliability": 0.95,
+     "snippet": "Aggregate Percentage: 83%"
+    }
+   ],
+   "injection_lines": [],
+   "exclusion": null,
+   "notes": []
+  },
+  {
+   "doc_id": "D06",
+   "name": "extra_1.txt",
+   "size_bytes": 88,
+   "pages": 1,
+   "extraction_note": "",
+   "doc_type": "income_certificate",
+   "reliability": 0.9,
+   "readable": true,
+   "student_name": "Aarav Sharma",
+   "facts": [
+    {
+     "field": "annual_income",
+     "value": 640000.0,
+     "doc_id": "D06",
+     "page": 1,
+     "reliability": 0.9,
+     "snippet": "Annual Family Income: Rs. 6,40,000"
+    }
+   ],
+   "injection_lines": [],
+   "exclusion": null,
+   "notes": []
+  },
+  {
+   "doc_id": "D07",
+   "name": "extra_2.txt",
+   "size_bytes": 128,
+   "pages": 1,
+   "extraction_note": "",
+   "doc_type": "enrollment_certificate",
+   "reliability": 0.9,
+   "readable": true,
+   "student_name": "Aarav Sharma",
+   "facts": [
+    {
+     "field": "course",
+     "value": "B.Tech Computer Science",
+     "doc_id": "D07",
+     "page": 1,
+     "reliability": 0.9,
+     "snippet": "Course: B.Tech Computer Science"
+    },
+    {
+     "field": "status",
+     "value": "active",
+     "doc_id": "D07",
+     "page": 1,
+     "reliability": 0.9,
+     "snippet": "Status: Active"
+    },
+    {
+     "field": "attendance_percent",
+     "value": 89.0,
+     "doc_id": "D07",
+     "page": 1,
+     "reliability": 0.9,
+     "snippet": "Attendance: 89%"
+    }
+   ],
+   "injection_lines": [],
+   "exclusion": null,
+   "notes": []
+  }
+ ],
+ "processing_errors": []
+}

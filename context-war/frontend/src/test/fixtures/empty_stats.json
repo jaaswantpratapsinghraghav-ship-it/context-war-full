@@ -1,0 +1,12 @@
+{
+ "total_sessions": 0,
+ "documents_processed": 0,
+ "by_status": {},
+ "by_evidence_strength": {},
+ "eligible_rate": null,
+ "avg_processing_ms": null,
+ "avg_records_selected": null,
+ "requirements_verified": 0,
+ "requirements_total": 0,
+ "last_session_at": null
+}

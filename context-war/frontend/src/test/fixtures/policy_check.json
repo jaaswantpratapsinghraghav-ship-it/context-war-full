@@ -1,0 +1,62 @@
+{
+ "documents": [],
+ "parsed_requirements": [
+  {
+   "id": "R1",
+   "text": "Minimum 75% aggregate marks",
+   "field": "marks_percent",
+   "op": ">=",
+   "value": 75.0,
+   "ambiguous": false,
+   "reason": ""
+  },
+  {
+   "id": "R2",
+   "text": "Annual family income must not exceed Rs. 8,00,000",
+   "field": "annual_income",
+   "op": "<=",
+   "value": 800000.0,
+   "ambiguous": false,
+   "reason": ""
+  },
+  {
+   "id": "R3",
+   "text": "Must be enrolled in B.Tech program",
+   "field": "course",
+   "op": "in",
+   "value": [
+    "b.tech"
+   ],
+   "ambiguous": false,
+   "reason": ""
+  },
+  {
+   "id": "R4",
+   "text": "Age must be below 25 years",
+   "field": "age",
+   "op": "<",
+   "value": 25,
+   "ambiguous": false,
+   "reason": ""
+  },
+  {
+   "id": "R5",
+   "text": "Minimum 75% attendance",
+   "field": "attendance_percent",
+   "op": ">=",
+   "value": 75.0,
+   "ambiguous": false,
+   "reason": ""
+  },
+  {
+   "id": "R6",
+   "text": "Be a good person",
+   "field": null,
+   "op": null,
+   "value": null,
+   "ambiguous": true,
+   "reason": "Could not map this to a deterministic, verifiable rule; needs clarification or manual review."
+  }
+ ],
+ "processing_errors": []
+}
