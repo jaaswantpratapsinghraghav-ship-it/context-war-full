@@ -4,8 +4,8 @@ services:
     name: context-war-api
     runtime: docker
     plan: free
-    dockerfilePath: ./backend/Dockerfile
-    dockerContext: ./backend
+    dockerfilePath: ./context-war/backend/Dockerfile
+    dockerContext: ./context-war/backend
     healthCheckPath: /health
     autoDeploy: true
     envVars:
